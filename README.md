@@ -27,6 +27,13 @@ gateway 本體已支援 MCP 2026-07-28（stateless `server/discover`），但
 multiplexing 模式下協商取**全部 upstream 的版本交集**：任何一個 legacy
 upstream 都把整體壓在 legacy。agwctl 跟著協商結果走，client 端不單方面升級。
 
+本機部署已用 `agwctl v0.2.4` 驗證 agentgateway `v1.8.1`，協商版本為 MCP
+`2025-11-25`。DuckDuckGo 搜尋透過宿主 Camofox 執行，仍可使用
+`duckduckgo-search_search`、`duckduckgo-search_fetch_content` 和
+`duckduckgo-search_expand_link`。若可列出工具但搜尋沒有結果網址，先確認
+Camofox 瀏覽器已連線，再執行一次搜尋。部署檢查見
+[agwctl-maintenance](skills/agwctl-maintenance/SKILL.md)。
+
 ## 安裝
 
 ```bash

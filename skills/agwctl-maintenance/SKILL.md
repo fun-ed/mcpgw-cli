@@ -43,6 +43,21 @@ directory with `mise exec -- python3 agw-mcp.py smoke`.
    evaluate a go-sdk bump and update `PLAN.md` fit statement and risk table
 4. Only after everything is green, update the README fit line
 
+### DuckDuckGo search on the local Camofox deployment
+
+If DuckDuckGo tools are listed but search returns no URLs, verify that the
+host Camofox browser is connected, then test the search through the gateway.
+
+```bash
+curl -fsS http://127.0.0.1:19377/health | jq -e '.ok and .browserConnected'
+cd ~/temp/agentgateway
+mise exec -- python3 agw-mcp.py smoke duckduckgo-search
+```
+
+After changing the backend, run the full `agw-mcp.py smoke`. The local
+deployment runbook is the DuckDuckGo browser backend section of
+`~/temp/agentgateway/README.md`.
+
 ## Dependencies
 
 - go-sdk follows MCP spec releases; cobra and gojq are boring pins

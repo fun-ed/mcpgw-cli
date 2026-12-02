@@ -5,7 +5,7 @@ repo 內建 agent skills。每個目錄一個 `SKILL.md`，frontmatter 帶 `name
 | skill | 用途 |
 |---|---|
 | `agwctl-usage` | `agwctl help mcp` 對應的 discovery、schema、呼叫、JSONL 與結果驗證流程 |
-| `agwctl-maintenance` | 驗證、升級、發佈本 repo 的流程 |
+| `agwctl-maintenance` | 驗證 gateway、排查 DuckDuckGo／Camofox、升級與發佈 CLI |
 
 ## 維護規則
 

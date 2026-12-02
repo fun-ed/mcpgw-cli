@@ -72,6 +72,11 @@ For async writes, keep the returned operation ID, wait for completion and read
 the exact target back. Follow the owning memory/service workflow for write
 authorization and provenance; the registry itself grants no permission.
 
+For DuckDuckGo, use `agwctl call duckduckgo-search_search` and confirm its
+response contains an actual result URL. If the tools are listed but search
+returns no results, use the DuckDuckGo checks in
+[agwctl-maintenance](../agwctl-maintenance/SKILL.md).
+
 ## Exit codes
 
 | Code | Meaning |
