@@ -38,6 +38,23 @@ before the tool name. Search ranks cached names/descriptions for 10 minutes;
 `tools list` and `tools describe` always connect live. List a complete target
 when keyword search misses it; describe its inputSchema before calling.
 
+### Memory services
+
+```bash
+agwctl tools list --target hindsight-personal
+agwctl tools describe hindsight-personal_get_page
+agwctl tools list --target openviking
+agwctl tools describe openviking_find
+```
+
+Hindsight page tools use `create_page`, `create_page_folder`, and `get_page`.
+For bank-scoped calls, pass the explicitly selected `bank_id`. Poll a page's
+creation operation before reading it back. OpenViking open-source MCP v0.5.10
+uses `rm` in place of `forget` and removes the `health` tool. Older deployments
+may still expose both legacy calls. Discover the live registry after any
+service upgrade, use `ov health` for the OpenViking CLI health check, and
+require explicit approval for deletion. Cognee uses its shared REST client.
+
 ## Arguments and output
 
 - Repeat `--arg key=value`. Values parse as JSON first, then plain text. Use
@@ -55,7 +72,7 @@ when keyword search misses it; describe its inputSchema before calling.
 ## Batch and result verification
 
 ```bash
-printf '%s\n' '{"name":"openviking_health","arguments":{}}' \
+printf '%s\n' '{"name":"openviking_find","arguments":{"query":"memory architecture","limit":1}}' \
   | agwctl call --stdin --max-chars 0
 ```
 
