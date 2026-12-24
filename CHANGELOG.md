@@ -3,6 +3,14 @@
 All notable changes to this project are documented in this file. The format
 follows Keep a Changelog; versions follow SemVer.
 
+## [0.2.5] - 2026-12-24
+
+### Changed
+
+- 升級 MCP Go SDK 至 `v1.9.1`、gojq 至 `v0.12.21`，並更新相容的間接依賴。
+- 更新 Hindsight page 與 OpenViking `rm` 工具的即時 discovery 指引。
+- CLI 版本與 MCP initialize identity 更新為 `agwctl/0.2.5`。
+
 ## [0.2.4] - 2026-11-08
 
 ### Added

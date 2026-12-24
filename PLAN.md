@@ -2,16 +2,17 @@
 
 | | |
 |---|---|
-| 狀態 | v0.2.4；新增離線 MCP help、正確呼叫與結果驗證指引 |
-| 日期 | 2026-11-08 |
+| 狀態 | v0.2.5，更新 MCP Go SDK、gojq 與記憶服務工具指引 |
+| 日期 | 2026-12-24 |
 | 語言 | 以 mise Go 1.27.3 建置；module 最低相容版本為 Go 1.26.7 |
 | 位置 | `~/temp/agentgateway/agwctl/`，遠端 `github.com/fun-ed/mcpgw-cli`（私有） |
-| 對象 | `http://127.0.0.1:8083/mcp`，2026-11-08 驗證為 8 targets / 80 tools；數量隨 upstream 改變 |
+| 對象 | `http://127.0.0.1:8083/mcp`，2026-12-24 驗證為 8 targets / 89 tools。數量隨 upstream 改變 |
 
 本文件是 agwctl 的 single source of truth。實做時以此為準；行為有變先改這裡。
 
-本次改善：新增可離線閱讀的 `agwctl help mcp`，補齊 tools、call、doctor help
-與可執行範例。工具名稱必須從 registry 取得；`tools search` 快取名稱與描述，
+`v0.2.5` 更新 MCP Go SDK 與 gojq，並依即時 registry 驗證 Hindsight page 與
+OpenViking v0.5.10 工具。`agwctl help mcp` 提供離線操作範例。工具名稱必須
+從 registry 取得。`tools search` 快取名稱與描述，
 `tools list`、`tools describe` 和 `doctor` 都是即時查詢。`doctor` 不執行工具，
 exit 0 不代表搜尋有結果或非同步操作已完成；成功與否仍須驗證回應與完成狀態。
 `call --json` 是輸入參數，完整輸出使用 `--jq .`；batch 輸出維持 raw JSONL。
@@ -173,16 +174,16 @@ agwctl call target_get_query_result --arg id="$ID" --max-chars 8000
 
 兩條配套：MCP tool 幾乎不宣告 outputSchema，SKILL.md 要教「先做一次探測 call 看輸出形狀，再寫 jq」；可執行範本放 `examples/`，M2/M3 對唯讀 target 實跑過。這對 agwctl 的硬性要求：JSON 進 JSON 出、exit code 穩定、stdout 純淨，就是 §3 的輸出契約，不另立功能。`agwctl flow`、script runner、workflow 引擎全部 YAGNI，Bash 加 jq 就是那個 deterministic program。
 
-## 5. Module 與依賴（v0.2.4）
+## 5. Module 與依賴（v0.2.5）
 
 依 `.tool-versions` 與 `go.mod` 核對；patch 更新透過 proxy.golang.org 解析：
 
 | 依賴 | 版本 | 用途 |
 |---|---|---|
 | Go toolchain | go1.27.3 | mise 管理的建置版本；module 最低版本保留 Go 1.26.7 |
-| `github.com/modelcontextprotocol/go-sdk` | v1.8.0 | MCP client（streamable HTTP） |
+| `github.com/modelcontextprotocol/go-sdk` | v1.9.1 | MCP client（streamable HTTP） |
 | `github.com/spf13/cobra` | v1.10.2 | CLI 子指令、flag |
-| `github.com/itchyny/gojq` | v0.12.20 | `--jq` 的純 Go jq engine |
+| `github.com/itchyny/gojq` | v0.12.21 | `--jq` 的純 Go jq engine |
 
 其餘全用 stdlib：`net/http`（SDK 內部也用它）、`encoding/json`、`log/slog`（stderr）、`os.UserCacheDir`。不做表格、不做顏色、不做 fuzzy 套件。
 
