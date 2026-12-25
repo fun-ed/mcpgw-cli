@@ -3,13 +3,20 @@
 All notable changes to this project are documented in this file. The format
 follows Keep a Changelog; versions follow SemVer.
 
-## [0.2.5] - 2026-12-24
+## [0.2.5] - 2026-12-25
 
 ### Changed
 
 - 升級 MCP Go SDK 至 `v1.9.1`、gojq 至 `v0.12.21`，並更新相容的間接依賴。
 - 更新 Hindsight page 與 OpenViking `rm` 工具的即時 discovery 指引。
 - CLI 版本與 MCP initialize identity 更新為 `agwctl/0.2.5`。
+- 使用 Go 1.27.3 建置，保留 module 最低相容 Go 1.26.7。
+- agentgateway v1.8.1 實測協商 MCP `2025-11-25`，共 8 targets、89 tools。
+
+### Fixed
+
+- 將離線 help 與 README 的 batch 範例改用即時 registry 仍提供的 `openviking_list`。
+  OpenViking 已移除 `openviking_health`。
 
 ## [0.2.4] - 2026-11-08
 

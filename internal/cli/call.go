@@ -39,7 +39,7 @@ See 'agwctl help mcp' for result verification and batch guidance.`,
 		Example: `  agwctl call duckduckgo-search_search --arg query="model context protocol" --arg max_results=2
   agwctl call duckduckgo-search_search --json '{"query":"model context protocol","max_results":2}' --jq .
   agwctl call duckduckgo-search_search --json @request.json --out result.json
-  printf '%s\n' '{"name":"openviking_health","arguments":{}}' | agwctl call --stdin --max-chars 0`,
+  printf '%s\n' '{"name":"openviking_list","arguments":{"uri":"viking://","limit":1}}' | agwctl call --stdin --max-chars 0`,
 		Args: func(cmd *cobra.Command, args []string) error {
 			if stdin {
 				if len(args) != 0 {

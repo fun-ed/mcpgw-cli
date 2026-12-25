@@ -27,14 +27,18 @@ gateway 本體已支援 MCP 2026-07-28（stateless `server/discover`），但
 multiplexing 模式下協商取**全部 upstream 的版本交集**：任何一個 legacy
 upstream 都把整體壓在 legacy。agwctl 跟著協商結果走，client 端不單方面升級。
 
-本機部署已用 `agwctl v0.2.4` 驗證 agentgateway `v1.8.1`，協商版本為 MCP
-`2025-11-25`。DuckDuckGo 搜尋透過宿主 Camofox 執行，仍可使用
+本機部署於 2026-12-25 使用 `agwctl v0.2.5` 驗證 agentgateway `v1.8.1`，協商版本為
+MCP `2025-11-25`，共 8 targets、89 tools。工具數會隨 upstream 變動。
+DuckDuckGo 搜尋透過宿主 Camofox 執行，仍可使用
 `duckduckgo-search_search`、`duckduckgo-search_fetch_content` 和
 `duckduckgo-search_expand_link`。若可列出工具但搜尋沒有結果網址，先確認
 Camofox 瀏覽器已連線，再執行一次搜尋。部署檢查見
 [agwctl-maintenance](skills/agwctl-maintenance/SKILL.md)。
 
 ## 安裝
+
+[GitHub Releases](https://github.com/fun-ed/mcpgw-cli/releases) 提供 macOS 與 Linux 的
+amd64/arm64 預建 archives 及 `SHA256SUMS`。版本變更見 [CHANGELOG.md](CHANGELOG.md)。
 
 ```bash
 # Go 1.27.3，由 .tool-versions（mise）釘住；module 最低相容 Go 1.26.7
@@ -80,7 +84,7 @@ agwctl tools list --target duckduckgo-search
 agwctl tools describe duckduckgo-search_search
 agwctl call duckduckgo-search_search \
   --json '{"query":"model context protocol","max_results":2}' --jq .
-printf '%s\n' '{"name":"openviking_health","arguments":{}}' \
+printf '%s\n' '{"name":"openviking_list","arguments":{"uri":"viking://","limit":1}}' \
   | agwctl call --stdin --max-chars 0
 ```
 

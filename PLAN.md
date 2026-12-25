@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | 狀態 | v0.2.5，更新 MCP Go SDK、gojq 與記憶服務工具指引 |
-| 日期 | 2026-12-24 |
+| 日期 | 2026-12-25 |
 | 語言 | 以 mise Go 1.27.3 建置；module 最低相容版本為 Go 1.26.7 |
-| 位置 | `~/temp/agentgateway/agwctl/`，遠端 `github.com/fun-ed/mcpgw-cli`（私有） |
-| 對象 | `http://127.0.0.1:8083/mcp`，2026-12-24 驗證為 8 targets / 89 tools。數量隨 upstream 改變 |
+| 位置 | `~/temp/agentgateway/agwctl/`，遠端 `github.com/fun-ed/mcpgw-cli` |
+| 對象 | `http://127.0.0.1:8083/mcp`，2026-12-25 驗證為 8 targets / 89 tools。數量隨 upstream 改變 |
 
 本文件是 agwctl 的 single source of truth。實做時以此為準；行為有變先改這裡。
 

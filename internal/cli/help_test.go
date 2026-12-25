@@ -23,9 +23,9 @@ func TestMCPHelpIsOffline(t *testing.T) {
 		want []string
 	}{
 		{"root", []string{"--help"}, []string{"agwctl help mcp"}},
-		{"guide", []string{"help", "mcp"}, []string{"Exit 0", "operation ID", "--json", "--jq .", "10-minute"}},
+		{"guide", []string{"help", "mcp"}, []string{"Exit 0", "operation ID", "--json", "--jq .", "10-minute", "openviking_list"}},
 		{"guide flag", []string{"mcp", "--help"}, []string{"Verify the task result", "raw JSONL"}},
-		{"call", []string{"call", "--help"}, []string{"input arguments", "--json @request.json", "--stdin", "isError"}},
+		{"call", []string{"call", "--help"}, []string{"input arguments", "--json @request.json", "--stdin", "isError", "openviking_list"}},
 		{"tools", []string{"tools", "--help"}, []string{"list and describe always query the live gateway"}},
 		{"list", []string{"tools", "list", "--help"}, []string{"live tools/list"}},
 		{"search", []string{"tools", "search", "--help"}, []string{"not the web", "--refresh"}},

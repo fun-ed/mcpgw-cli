@@ -33,7 +33,7 @@ Arguments and output:
   --timeout 300 and --timeout 300s both mean 300 seconds.
 
 Batch:
-  printf '%s\n' '{"name":"openviking_health","arguments":{}}' | agwctl call --stdin --max-chars 0
+  printf '%s\n' '{"name":"openviking_list","arguments":{"uri":"viking://","limit":1}}' | agwctl call --stdin --max-chars 0
   Batch uses one session and emits raw JSONL. --jq and --max-chars do not shape it;
   filter the JSONL afterward. Tool isError results continue the batch, then exit 1.
   A transport error stops the batch; prior requests may already have run.
