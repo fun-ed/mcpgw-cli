@@ -6,8 +6,8 @@ description: Use when discovering and calling MCP tools through agwctl, shaping 
 # agwctl usage
 
 `agwctl` connects to `http://127.0.0.1:8083/mcp`. Run `agwctl help mcp` for the
-offline guide, and `agwctl call --help` for arguments and examples. The live
-baseline was 8 targets / 80 tools on 2026-11-08; counts may change upstream.
+offline guide, and `agwctl call --help` for arguments and examples. For the
+deployment baseline, see `~/temp/agentgateway/README.md`. Remote tools may change.
 
 ## Availability
 

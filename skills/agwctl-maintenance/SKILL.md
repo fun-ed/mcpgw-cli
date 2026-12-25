@@ -12,8 +12,8 @@ cd <repo-root-or-worktree>
 mise exec -- go build -o agwctl ./cmd/agwctl && mise exec -- go vet ./... && mise exec -- go test ./...
 ```
 
-All three must pass before anything else. Go toolchain is pinned in
-`.tool-versions` (1.27.3, via mise); the module minimum remains Go 1.26.7.
+Require all three when changing the CLI or preparing a CLI release. `.tool-versions`
+pins Go 1.27.3 for mise. The module minimum is Go 1.26.7.
 
 ## Live checks against the gateway
 
@@ -28,16 +28,17 @@ All three must pass before anything else. Go toolchain is pinned in
 ./agwctl call duckduckgo-search_search --arg query="model context protocol" --arg max_results=2 --jq .
 ```
 
-Compare target and tool counts with `mise exec -- python3 ~/temp/agentgateway/agw-mcp.py verify`
-(8 targets / 80 tools on 2026-11-08; remote capability may change). Inspect actual
-search result URLs; an isError-free no-results or rate-limit message is not a
-successful smoke check. tools/list, tools/describe and doctor are live; only
-tools/search uses the name/description cache. Run gateway smoke from its own
+Compare counts with `mise exec -- python3 ~/temp/agentgateway/agw-mcp.py verify`
+and the dated baseline in that project's `README.md`. Inspect actual search
+result URLs and check for rate-limit messages in the response body.
+`tools list`, `tools describe`, and `doctor` query the live gateway. Only
+`tools search` uses the name and description cache. Run gateway smoke from its own
 directory with `mise exec -- python3 agw-mcp.py smoke`.
 
 ## After an agentgateway upgrade
 
-1. Upgrade the gateway first (runbook in `~/temp/agentgateway/README.md`)
+1. For a sidecar-only change, follow Sidecar rollout in `~/temp/agentgateway/README.md`.
+   For a gateway image upgrade, use the gateway upgrade runbook in `CLAUDE.md` there.
 2. Re-run the live checks above; watch the negotiated protocol version
 3. If the gateway gains MCP 2026-07-28 (stateless, `server/discover`),
    evaluate a go-sdk bump and update `PLAN.md` fit statement and risk table
@@ -66,7 +67,7 @@ deployment runbook is the DuckDuckGo browser backend section of
 
 ## Release and docs sync
 
-- `git tag vX.Y.Z && git push origin vX.Y.Z`; update the status table in `PLAN.md`
+- When the user requests publishing, tag and push the requested version, then update the status table in `PLAN.md`.
 - Behavior changes (flags, output, exit codes) require same-PR updates to
   `AGENTS.md`, `skills/README.md` and `skills/*/SKILL.md`
 - The tool-list cache lives in `os.UserCacheDir()/agwctl/`; deleting it is safe
